@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLOOM - Hand Crafted Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Custom styles to complement Tailwind */
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: #fdfdfb; /* A soft, off-white */
+        color: #808000; /* Olive Green for small text */
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+        color: #006400; /* Dark Green for headings */
+      }
+      .brand-title {
+        font-family: "Playfair Display", serif;
+        color: #006400; /* Dark Green */
+        font-weight: 700;
+      }
+      .brand-subtitle {
+        font-family: "Montserrat", sans-serif;
+        color: #808000; /* Olive Green */
+        font-size: 0.9rem;
+        margin-top: -5px;
+      }
+      .section {
+        padding: 4rem 1rem;
+      }
+      @media (min-width: 768px) {
+        .section {
+          padding: 6rem 2rem;
+        }
+      }
+      .laboni-image-placeholder {
+        width: 200px;
+        height: 200px;
+        background-color: #e0e0e0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #555;
+        font-size: 0.9rem;
+        border: 4px solid #006400;
+      }
+      .gallery-item .name {
+        font-family: "Playfair Display", serif;
+        color: #006400;
+        font-weight: 700;
+      }
+      .gallery-item .price {
+        color: #333;
+        font-weight: 500;
+      }
+      .gallery-image-placeholder {
+        width: 100%;
+        /*padding-top: 100%; /* 1:1 Aspect Ratio */
+        background-color: #e9e9e9;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        font-weight: 500;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .gallery-image-placeholder:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .whatsapp-btn {
+        background-color: #25d366;
+        color: white;
+        transition: background-color 0.3s ease;
+      }
+      .whatsapp-btn:hover {
+        background-color: #1da851;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Header Section -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <!-- Logo Placeholder -->
+        <div
+          class="w-16 h-16 bg-gray-200 rounded-md flex items-center justify-center text-xs text-gray-500"
+        >
+          <img src="icon.jpeg" alt="" />
+        </div>
+
+        <!-- Brand Name -->
+        <div class="text-right">
+          <h1 class="brand-title text-3xl md:text-4xl">BLOOM</h1>
+          <p class="brand-subtitle">by Laboni</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="text-center section bg-emerald-50/30">
+        <div class="container mx-auto">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            Elegance in Every Detail
+          </h2>
+          <p class="max-w-2xl mx-auto text-lg">
+            Discover unique, hand-crafted jewellery made with passion and
+            precision. Each piece tells a story.
+          </p>
+        </div>
+      </section>
+
+      <!-- About the Artist Section -->
+      <section id="about" class="section">
+        <div class="container mx-auto">
+          <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+            Meet the Artist
+          </h2>
+          <div
+            class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12"
+          >
+            <!-- Circular Image Placeholder for Laboni -->
+            <img
+              src="profile-photo.jpeg"
+              alt="A photo of Laboni, the artist"
+              class="laboni-image-placeholder flex-shrink-0"
+            />
+            <!-- About Text -->
+            <div class="max-w-xl text-center md:text-left">
+              <h3 class="text-2xl font-bold mb-3">Laboni</h3>
+              <p class="text-base leading-relaxed">
+                I am starting my own handmade jewellery business.
+              </p>
+              <p class="text-base leading-relaxed mt-4">
+                I create handmade jewellery with love and attention to detail.
+                designed to add a unique charm to your everyday style. Each
+                piece is thoughtfully crafted, blending elegance and creativity.
+                so you can wear something truly special. Perfect for gifting or
+                treating yourself!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Offer Section -->
+      <section id="offer" class="section bg-emerald-50/30">
+        <div class="container mx-auto text-center">
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">What We Offer</h2>
+          <p class="text-xl mb-3 font-semibold" style="color: #006400">
+            Handmade Rings &bull; Necklaces &bull; Bracelets
+          </p>
+          <p class="text-lg">Lightweight &bull; Affordable &bull; Trendy</p>
+        </div>
+      </section>
+
+      <!-- Jewellery Showcase Section -->
+      <section id="showcase" class="section">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+            Our Collection
+          </h2>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+          >
+
+            <!-- Gallery Item 3 -->
+            <div class="gallery-item text-center">
+              <!-- The link makes the image clickable -->
+              <a
+                href="#"
+                class="whatsapp-order-trigger"
+                data-name="Red Design Shell Earrings(₹80/-)"
+                data-img-src="img3.jpeg"
+              >
+                <!-- The img tag with correct styling -->
+                <img
+                  src="img3.jpeg"
+                  alt="Red Design Shell Earrings"
+                  class="w-full aspect-square object-cover rounded-lg shadow-md"
+                />
+              </a>
+              <h3 class="name text-xl mt-4">Red Design Shell Earrings</h3>
+              <p class="price text-lg">₹80/-</p>
+            </div>
+
+            <!-- Gallery Item 4 -->
+            <div class="gallery-item text-center">
+              <!-- The link makes the image clickable -->
+              <a
+                href="#"
+                class="whatsapp-order-trigger"
+                data-name="Handmade Jewellery Set(₹170/-)"
+                data-img-src="img4.jpeg"
+              >
+                <!-- The img tag with correct styling -->
+                <img
+                  src="img4.jpeg"
+                  alt="Handmade Jewellery Set"
+                  class="w-full aspect-square object-cover rounded-lg shadow-md"
+                />
+              </a>
+              <h3 class="name text-xl mt-4">Handmade Jewellery Set</h3>
+              <p class="price text-lg">₹170/-</p>
+            </div>
+            <!-- Gallery Item 5 -->
+            <div class="gallery-item text-center">
+              <!-- The link makes the image clickable -->
+              <a
+                href="#"
+                class="whatsapp-order-trigger"
+                data-name="Butterfly Bangles(₹100/-)"
+                data-img-src="img5.jpeg"
+              >
+                <!-- The img tag with correct styling -->
+                <img
+                  src="img5.jpeg"
+                  alt="Butterfly Bangles"
+                  class="w-full aspect-square object-cover rounded-lg shadow-md"
+                />
+              </a>
+              <h3 class="name text-xl mt-4">Butterfly Bangles</h3>
+              <p class="price text-lg">₹100/-</p>
+            </div>
+            
+            <!-- Gallery Item 7 -->
+            <div class="gallery-item text-center">
+              <!-- The link makes the image clickable -->
+              <a
+                href="#"
+                class="whatsapp-order-trigger"
+                data-name="Anti Tarnish small pearl earring(150/-)"
+                data-img-src="img7.jpeg"
+              >
+                <!-- The img tag with correct styling -->
+                <img
+                  src="img7.jpeg"
+                  alt="Anti Tarnish small pearl earring"
+                  class="w-full aspect-square object-cover rounded-lg shadow-md"
+                />
+              </a>
+              <h3 class="name text-xl mt-4">Anti Tarnish small pearl earring</h3>
+              <p class="price text-lg">₹150/-</p>
+            </div>
+            <!-- Gallery Item 8 -->
+            <div class="gallery-item text-center">
+              <!-- The link makes the image clickable -->
+              <a
+                href="#"
+                class="whatsapp-order-trigger"
+                data-name="Casual wear oxidised german silver jhumka(₹60/-)"
+                data-img-src="img8.jpeg"
+              >
+                <!-- The img tag with correct styling -->
+                <img
+                  src="img8.jpeg"
+                  alt="Casual wear oxidised german silver jhumka"
+                  class="w-full aspect-square object-cover rounded-lg shadow-md"
+                />
+              </a>
+              <h3 class="name text-xl mt-4">Casual wear oxidised german silver jhumka</h3>
+              <p class="price text-lg">₹60/-</p>
+            </div>
+            <!-- Gallery Item 9 -->
+            <div class="gallery-item text-center">
+              <!-- The link makes the image clickable -->
+              <a
+                href="#"
+                class="whatsapp-order-trigger"
+                data-name="Small Tribal earring(₹25/-)"
+                data-img-src="img9.jpeg"
+              >
+                <!-- The img tag with correct styling -->
+                <img
+                  src="img9.jpeg"
+                  alt="Small Tribal earring"
+                  class="w-full aspect-square object-cover rounded-lg shadow-md"
+                />
+              </a>
+              <h3 class="name text-xl mt-4">Small Tribal earring</h3>
+              <p class="price text-lg">₹25/-</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Order Section -->
+      <section id="contact" class="section bg-emerald-50/30">
+        <div class="container mx-auto text-center">
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">How to Order</h2>
+          <p class="mb-8 max-w-lg mx-auto">
+            To place an order or inquire about custom pieces, please get in
+            touch with us!
+          </p>
+
+          <a
+            href="https://wa.me/9123073416"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-btn inline-flex items-center justify-center font-bold py-3 px-8 rounded-full shadow-lg mb-6 text-lg"
+          >
+            <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99 0-3.902-.539-5.587-1.52l-6.19 1.669zm4.615-5.572l.297.171c1.523.876 3.241 1.346 5.029 1.347 5.454.001 9.9-4.445 9.901-9.899.001-5.455-4.446-9.9-9.9-9.9-5.455 0-9.9 4.445-9.9 9.9.001 1.88.541 3.719 1.582 5.342l.185.305-1.144 4.155 4.264-1.119z"
+              />
+            </svg>
+            DM Us on WhatsApp
+          </a>
+
+          <p class="text-lg">
+            Or call us at:
+            <a href="tel:+919123073416" class="font-bold" style="color: #006400"
+              >+91 9123073416</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+      <div class="container mx-auto text-center">
+        <p class="mb-2">Thank you for supporting a small business!</p>
+        <p>&copy; 2025 BLOOM by Laboni. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Your WhatsApp number (replace with your actual number)
+        const yourWhatsAppNumber = "919123073416"; // Use country code without '+'
+
+        // Get all the clickable gallery items
+        const orderTriggers = document.querySelectorAll(
+          ".whatsapp-order-trigger"
+        );
+
+        // Add a click event to each item
+        orderTriggers.forEach((trigger) => {
+          trigger.addEventListener("click", function (event) {
+            // Prevent the link from trying to navigate anywhere
+            event.preventDefault();
+
+            // Get the item details from the data attributes
+            const itemName = this.dataset.name;
+
+            // Create the message
+            let message = `Hi Laboni, I'm interested in this item:\n\n*${itemName}*`;
+
+            // Construct the final WhatsApp URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/9123073416?text=${encodedMessage}`;
+
+            // Open the URL in a new tab
+            window.open(whatsappURL, "_blank");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
