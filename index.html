@@ -6,8 +6,8 @@
     <title>BLOOM - Hand Crafted Jewellery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="shortcut icon" href="icon.jpeg" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="icon.jpeg" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap"
       rel="stylesheet"
@@ -89,6 +89,94 @@
       }
       .whatsapp-btn:hover {
         background-color: #1da851;
+      }
+      /* --- New Review Marquee Styling & Animation --- */
+      .marquee-container {
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        /* Adds a subtle fade effect at the edges */
+        -webkit-mask-image: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 1) 10%,
+          rgba(0, 0, 0, 1) 90%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        mask-image: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 1) 10%,
+          rgba(0, 0, 0, 1) 90%,
+          rgba(0, 0, 0, 0) 100%
+        );
+      }
+
+      .marquee-track {
+        display: flex;
+        /* Width is calculated based on card width + margin */
+        /* (320px card + 30px margin) * 8 cards = 2800px */
+        width: calc(350px * 8);
+        animation: scroll 30s linear infinite;
+      }
+
+      /* Pause animation on hover for better readability */
+      .marquee-container:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          /* Move by the width of one full set of cards (4 cards) */
+          transform: translateX(-50%);
+        }
+      }
+
+      .review-card {
+        background-color: white;
+        border: 1px solid #a7c9a7; /* Subdued green border */
+        border-radius: 0.75rem;
+        padding: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0; /* Prevent cards from shrinking */
+        width: 320px; /* Fixed width for each card */
+        margin: 0 15px; /* Gap between cards */
+      }
+
+      .review-card .review-text {
+        font-style: italic;
+        color: #333;
+        quotes: "“" "”";
+      }
+      .review-card .review-text::before {
+        content: open-quote;
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #006400;
+        margin-right: 0.25em;
+        line-height: 0;
+      }
+      .review-card .review-text::after {
+        content: close-quote;
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #006400;
+        margin-left: 0.25em;
+        line-height: 0;
+      }
+
+      .review-card hr {
+        border-color: #d4e6d4;
+        margin: 1rem 0;
+      }
+
+      .review-card .reviewer-name {
+        font-weight: 600;
+        color: #006400;
+        text-align: right;
       }
     </style>
   </head>
@@ -181,7 +269,6 @@
           <div
             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
           >
-
             <!-- Gallery Item 3 -->
             <div class="gallery-item text-center">
               <!-- The link makes the image clickable -->
@@ -240,7 +327,7 @@
               <h3 class="name text-xl mt-4">Butterfly Bangles</h3>
               <p class="price text-lg">₹100/-</p>
             </div>
-            
+
             <!-- Gallery Item 7 -->
             <div class="gallery-item text-center">
               <!-- The link makes the image clickable -->
@@ -257,7 +344,9 @@
                   class="w-full aspect-square object-cover rounded-lg shadow-md"
                 />
               </a>
-              <h3 class="name text-xl mt-4">Anti Tarnish small pearl earring</h3>
+              <h3 class="name text-xl mt-4">
+                Anti Tarnish small pearl earring
+              </h3>
               <p class="price text-lg">₹150/-</p>
             </div>
             <!-- Gallery Item 8 -->
@@ -276,7 +365,9 @@
                   class="w-full aspect-square object-cover rounded-lg shadow-md"
                 />
               </a>
-              <h3 class="name text-xl mt-4">Casual wear oxidised german silver jhumka</h3>
+              <h3 class="name text-xl mt-4">
+                Casual wear oxidised german silver jhumka
+              </h3>
               <p class="price text-lg">₹60/-</p>
             </div>
             <!-- Gallery Item 9 -->
@@ -320,7 +411,91 @@
           </div>
         </div>
       </section>
-
+      <!-- New Reviews Section -->
+      <section id="reviews" class="section bg-emerald-50/30">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+            What Our Customers Say
+          </h2>
+          <div class="marquee-container">
+            <div class="marquee-track">
+              <!-- Review Card 1 -->
+              <div class="review-card">
+                <p class="review-text">
+                  The earrings are absolutely stunning and so lightweight! I get
+                  compliments every time I wear them.
+                </p>
+                <hr />
+                <p class="reviewer-name">- Priya K.</p>
+              </div>
+              <!-- Review Card 2 -->
+              <div class="review-card">
+                <p class="review-text">
+                  I ordered a custom bracelet and it exceeded my expectations.
+                  The quality and craftsmanship are top-notch.
+                </p>
+                <hr />
+                <p class="reviewer-name">- Anjali S.</p>
+              </div>
+              <!-- Review Card 3 -->
+              <div class="review-card">
+                <p class="review-text">
+                  Such unique designs! You can tell each piece is made with
+                  love. My new favorite jewellery store.
+                </p>
+                <hr />
+                <p class="reviewer-name">- Rohan M.</p>
+              </div>
+              <!-- Review Card 4 -->
+              <div class="review-card">
+                <p class="review-text">
+                  Fast delivery and beautiful packaging. The necklace was even
+                  more beautiful in person. Highly recommend!
+                </p>
+                <hr />
+                <p class="reviewer-name">- Sneha P.</p>
+              </div>
+              <!-- DUPLICATED SET FOR SEAMLESS LOOP -->
+              <!-- Review Card 1 -->
+              <div class="review-card">
+                <p class="review-text">
+                  The earrings are absolutely stunning and so lightweight! I get
+                  compliments every time I wear them.
+                </p>
+                <hr />
+                <p class="reviewer-name">- Priya K.</p>
+              </div>
+              <!-- Review Card 2 -->
+              <div class="review-card">
+                <p class="review-text">
+                  I ordered a custom bracelet and it exceeded my expectations.
+                  The quality and craftsmanship are top-notch.
+                </p>
+                <hr />
+                <p class="reviewer-name">- Anjali S.</p>
+              </div>
+              <!-- Review Card 3 -->
+              <div class="review-card">
+                <p class="review-text">
+                  Such unique designs! You can tell each piece is made with
+                  love. My new favorite jewellery store.
+                </p>
+                <hr />
+                <p class="reviewer-name">- Rohan M.</p>
+              </div>
+              <!-- Review Card 4 -->
+              <div class="review-card">
+                <p class="review-text">
+                  Fast delivery and beautiful packaging. The necklace was even
+                  more beautiful in person. Highly recommend!
+                </p>
+                <hr />
+                <p class="reviewer-name">- Sneha P.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- How to Order Section -->
       <section id="contact" class="section bg-emerald-50/30">
         <div class="container mx-auto text-center">
